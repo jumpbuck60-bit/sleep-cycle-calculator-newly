@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>睡眠计算器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>睡眠计算器</h1>
+        
+        <!-- 计算入睡时间功能 -->
+        <div class="section">
+            <h2>计算入睡时间</h2>
+            <p>请输入您打算起床的时间：</p>
+            <input type="time" id="wakeUpTime" required>
+            <button onclick="calculateBedTime()">计算入睡时间</button>
+            <h3>建议入睡时间：</h3>
+            <ul id="bedTimeResults"></ul>
+        </div>
+
+        <!-- 计算起床时间功能 -->
+        <div class="section">
+            <h2>计算起床时间</h2>
+            <p>请输入您打算入睡的时间：</p>
+            <input type="time" id="bedTime" required>
+            <button onclick="calculateWakeUpTime()">计算起床时间</button>
+            <h3>建议起床时间：</h3>
+            <ul id="wakeUpResults"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
