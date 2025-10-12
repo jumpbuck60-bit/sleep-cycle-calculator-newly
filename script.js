@@ -1,47 +1,93 @@
 // script.js
 
-// 睡眠周期数 (90分钟为一个周期)
+// Constants
 const SLEEP_CYCLE_MINUTES = 90; 
+const PRO_STATUS_KEY = 'sleepcalcProStatus'; // Key for localStorage
+
+// --- Subscription Status Functions ---
 
 /**
- * 格式化时间对象为 HH:MM 字符串
- * @param {Date} date - 时间对象
- * @returns {string} 格式化后的时间字符串
+ * Checks localStorage for Pro status and initializes UI accordingly.
+ */
+function checkProStatus() {
+    const isPro = localStorage.getItem(PRO_STATUS_KEY) === 'true';
+    const proTipsSection = document.getElementById('proTipsSection');
+    const proUpgradeBanner = document.querySelector('.pro-upgrade-banner');
+
+    if (isPro) {
+        // Unlock: Hide lock message and remove 'locked' class
+        if (proTipsSection) {
+            proTipsSection.classList.remove('locked');
+            proTipsSection.querySelector('h2 i').classList.replace('fa-lock', 'fa-crown'); // Change lock to crown icon
+        }
+        // Hide upgrade banner
+        if (proUpgradeBanner) {
+            proUpgradeBanner.style.display = 'none';
+        }
+    } else {
+        // Lock: Ensure 'locked' class is present
+        if (proTipsSection) {
+            proTipsSection.classList.add('locked');
+            proTipsSection.querySelector('h2 i').classList.replace('fa-crown', 'fa-lock');
+        }
+        // Show upgrade banner
+        if (proUpgradeBanner) {
+            proUpgradeBanner.style.display = 'block';
+        }
+    }
+}
+
+/**
+ * Simulates the payment process and sets the user to Pro.
+ */
+function handleProUpgrade() {
+    // In a real application, this would redirect to a payment page (e.g., Stripe)
+    alert('Thank you for upgrading! Your payment of $4.99/mo has been processed. Pro features are now unlocked!');
+    
+    // Simulate successful payment
+    localStorage.setItem(PRO_STATUS_KEY, 'true');
+    
+    // Refresh the UI
+    checkProStatus();
+}
+
+// --- Time and Calculation Functions ---
+
+/**
+ * Formats a Date object to HH:MM AM/PM string (American standard)
+ * @param {Date} date - Time object
+ * @returns {string} Formatted time string
  */
 function formatTime(date) {
     let hours = date.getHours();
     let minutes = date.getMinutes();
     let ampm = hours >= 12 ? 'PM' : 'AM';
     hours = hours % 12;
-    hours = hours ? hours : 12; // 0点显示12
+    hours = hours ? hours : 12; // 0 o'clock is 12 AM
     minutes = minutes < 10 ? '0' + minutes : minutes;
     return `${hours}:${minutes} ${ampm}`;
 }
 
 /**
- * 格式化总分钟数为 H小时 M分钟
- * @param {number} totalMinutes - 总分钟数
- * @returns {string} 格式化后的时长字符串
+ * Formats total minutes into H hours M minutes duration string
+ * @param {number} totalMinutes - Total minutes
+ * @returns {string} Formatted duration string
  */
 function formatDuration(totalMinutes) {
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
-    return `${hours}小时 ${minutes}分钟`;
+    return `${hours}h ${minutes}m`; // US time format for duration
 }
 
 /**
- * 渲染结果列表
- * @param {string} containerId - 结果列表的UL ID
- * @param {Date[]} times - 建议的时间列表
- * @param {number} startCycles - 开始的周期数 (用于显示)
- * @param {boolean} isWakeUpCalculation - 是否是计算起床时间
+ * Renders the calculation results list
  */
 function renderResults(containerId, times, startCycles, isWakeUpCalculation) {
     const ul = document.getElementById(containerId);
-    ul.innerHTML = ''; // 清空原有结果
+    ul.innerHTML = ''; 
 
     const container = ul.parentElement;
-    container.style.display = 'block'; // 显示结果容器
+    container.style.display = 'block'; 
 
     times.forEach((time, index) => {
         const li = document.createElement('li');
@@ -50,21 +96,17 @@ function renderResults(containerId, times, startCycles, isWakeUpCalculation) {
         const duration = formatDuration(totalMinutes);
         const formattedTime = formatTime(time);
 
-        // 构建显示内容
         let resultText = '';
         if (isWakeUpCalculation) {
-            // 计算起床时间的结果
-            resultText = `在 ${formattedTime} 醒来`;
+            resultText = `Wake up at ${formattedTime}`;
         } else {
-            // 计算入睡时间的结果
-            resultText = `在 ${formattedTime} 入睡`;
+            resultText = `Go to sleep at ${formattedTime}`;
         }
 
-        // 增加周期和时长信息
         li.innerHTML = `
             <span>${resultText}</span>
             <span class="duration-info">
-                ${cycles} 周期 (${duration})
+                ${cycles} Cycles (${duration})
             </span>
         `;
         ul.appendChild(li);
@@ -72,59 +114,52 @@ function renderResults(containerId, times, startCycles, isWakeUpCalculation) {
 }
 
 /**
- * 计算最佳入睡时间
+ * Calculates optimal bedtime
  */
 function calculateBedTime() {
     const wakeUpTimeInput = document.getElementById('wakeUpTime').value;
     if (!wakeUpTimeInput) return;
 
-    // 获取当前日期并设置期望醒来的时间
     const now = new Date();
     const [hours, minutes] = wakeUpTimeInput.split(':').map(Number);
     const wakeUpDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
 
-    // 如果醒来时间在过去，则假设为明天
     if (wakeUpDate.getTime() < now.getTime()) {
         wakeUpDate.setDate(wakeUpDate.getDate() + 1);
     }
 
     const suggestedBedTimes = [];
-    // 计算从 6 个周期到 1 个周期的入睡时间 (通常建议 5 或 6 个周期)
-    // 周期数: 6, 5, 4, 3, 2, 1
-    for (let cycles = 6; cycles >= 1; cycles--) {
+    // Cycles from 6 down to 3 (focusing on 4-6 cycles for optimal rest)
+    for (let cycles = 6; cycles >= 3; cycles--) {
         const totalMinutesToSubtract = cycles * SLEEP_CYCLE_MINUTES;
-        const bedTimeDate = new Date(wakeUpDate.getTime() - totalMinutesToSubtract * 60000); // 转换为毫秒
+        const bedTimeDate = new Date(wakeUpDate.getTime() - totalMinutesToSubtract * 60000); 
         suggestedBedTimes.push(bedTimeDate);
     }
 
-    // 筛选出今天或昨天/明天的合理时间 (最多显示 6 个周期)
-    renderResults('bedTimeResults', suggestedBedTimes.slice(0, 6), 6, false);
+    renderResults('bedTimeResults', suggestedBedTimes, 6, false);
 }
 
 /**
- * 计算最佳起床时间
+ * Calculates optimal wake-up time
  */
 function calculateWakeUpTime() {
     const bedTimeInput = document.getElementById('bedTime').value;
     if (!bedTimeInput) return;
 
-    // 获取当前日期并设置期望入睡的时间
     const now = new Date();
     const [hours, minutes] = bedTimeInput.split(':').map(Number);
     let bedTimeDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hours, minutes);
 
-    // 如果入睡时间在过去，但没超过几个小时 (比如晚上 10 点，现在是早上 8 点)，假设是今天
-    // 为了简单起见，我们假设入睡时间是今天晚上或明天凌晨
-    if (bedTimeDate.getTime() < now.getTime() - 2 * 60 * 60000) { // 超过 2 小时过去
+    // Assume bedtime is today or tomorrow if it passed
+    if (bedTimeDate.getTime() < now.getTime() - 2 * 60 * 60000) { 
         bedTimeDate.setDate(bedTimeDate.getDate() + 1);
     }
 
     const suggestedWakeUpTimes = [];
-    // 计算从 4 个周期到 7 个周期的起床时间
-    // 周期数: 4, 5, 6, 7 (常见的合理睡眠范围)
+    // Cycles from 4 to 7 (Standard recommendation range)
     for (let cycles = 4; cycles <= 7; cycles++) {
         const totalMinutesToAdd = cycles * SLEEP_CYCLE_MINUTES;
-        const wakeUpTimeDate = new Date(bedTimeDate.getTime() + totalMinutesToAdd * 60000); // 转换为毫秒
+        const wakeUpTimeDate = new Date(bedTimeDate.getTime() + totalMinutesToAdd * 60000); 
         suggestedWakeUpTimes.push(wakeUpTimeDate);
     }
 
@@ -132,72 +167,54 @@ function calculateWakeUpTime() {
 }
 
 
-// --- 用户分享功能 ---
+// --- Share Functions (Unchanged) ---
 
 /**
- * 显示分享链接输入框
+ * Toggles visibility of the share link input
  */
 function showShareOptions() {
     const shareOptions = document.getElementById('shareOptions');
     const shareLinkInput = document.getElementById('shareLink');
 
-    // 如果分享链接是隐藏的，则显示它并设置链接
     if (shareOptions.style.display === 'none' || shareOptions.style.display === '') {
-        // 设置当前页面的完整 URL
         shareLinkInput.value = window.location.href; 
         shareOptions.style.display = 'block';
     } else {
-        // 如果是显示的，则隐藏它
         shareOptions.style.display = 'none';
     }
 }
 
 /**
- * 复制分享链接到剪贴板
+ * Copies the share link to the clipboard
  */
 function copyShareLink() {
     const shareLinkInput = document.getElementById('shareLink');
     
-    // 选择输入框内容
     shareLinkInput.select();
-    shareLinkInput.setSelectionRange(0, 99999); // 适配移动端
+    shareLinkInput.setSelectionRange(0, 99999); 
 
-    let success = false;
     try {
-        // 尝试使用现代的 Clipboard API
         navigator.clipboard.writeText(shareLinkInput.value)
             .then(() => {
-                alert('链接已成功复制到剪贴板！');
+                alert('Link successfully copied to clipboard!');
             })
             .catch(err => {
-                // 如果 Clipboard API 失败，使用 document.execCommand (兼容旧浏览器)
                 document.execCommand('copy');
-                alert('链接已成功复制到剪贴板！');
+                alert('Link successfully copied to clipboard!');
             });
-        success = true;
     } catch (err) {
-        // Fallback for older browsers
         document.execCommand('copy');
-        alert('链接已成功复制到剪贴板！');
-        success = true;
+        alert('Link successfully copied to clipboard!');
     }
     
-    // 复制后自动选择输入框，方便用户看到效果
     shareLinkInput.focus();
 }
 
 
-// 首次加载时隐藏结果区域
+// --- Initialization ---
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Hide results and share link on initial load
     document.getElementById('bedTimeResultsContainer').style.display = 'none';
     document.getElementById('wakeUpResultsContainer').style.display = 'none';
     document.getElementById('shareOptions').style.display = 'none';
-
-    // 确保分享链接在移动端可以被复制
-    const shareLinkInput = document.getElementById('shareLink');
-    if (shareLinkInput) {
-        shareLinkInput.addEventListener('click', function() {
-            this.select();
-        });
-    }
-});
