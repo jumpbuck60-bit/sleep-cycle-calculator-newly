@@ -3,31 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>睡眠计算器</title>
+    <title>睡眠周期计算器 - SleepCalc 睡眠时间规划助手</title>
+    <meta name="description" content="SleepCalc 是一款免费的在线睡眠周期计算器，帮助您根据90分钟的睡眠周期规划最佳入睡时间和起床时间，告别疲惫，迎接清晨活力。">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
-        <h1>睡眠计算器</h1>
+        <h1>睡眠周期计算器</h1>
+        <p class="description">根据人体90分钟的睡眠周期，科学规划您的入睡和起床时间，让您醒来精神焕发。</p>
+
+        <div class="instructions">
+            <h3>如何使用：</h3>
+            <p>😴 一个睡眠周期大约90分钟。本工具将根据此周期，为您计算最佳的入睡或起床时间。</p>
+            <p>✅ 选择您期望醒来的时间，或您计划入睡的时间，本工具会帮您计算建议时刻。</p>
+        </div>
         
-        <!-- 计算入睡时间功能 -->
         <div class="section">
-            <h2>计算入睡时间</h2>
-            <p>请输入您打算起床的时间：</p>
-            <input type="time" id="wakeUpTime" required>
-            <button onclick="calculateBedTime()">计算入睡时间</button>
-            <h3>建议入睡时间：</h3>
-            <ul id="bedTimeResults"></ul>
+            <h2>🌙 最佳入睡时间</h2>
+            <p>请选择您希望**醒来**的时间：</p>
+            <input type="time" id="wakeUpTime" value="07:00" required>
+            <button onclick="calculateBedTime()">✨ 帮我计算最佳入睡时间</button>
+            <div class="results" id="bedTimeResultsContainer">
+                <h3>建议入睡时刻：</h3>
+                <ul id="bedTimeResults"></ul>
+            </div>
         </div>
 
-        <!-- 计算起床时间功能 -->
         <div class="section">
-            <h2>计算起床时间</h2>
-            <p>请输入您打算入睡的时间：</p>
-            <input type="time" id="bedTime" required>
-            <button onclick="calculateWakeUpTime()">计算起床时间</button>
-            <h3>建议起床时间：</h3>
-            <ul id="wakeUpResults"></ul>
+            <h2>☀️ 最佳起床时间</h2>
+            <p>请选择您计划**入睡**的时间：</p>
+            <input type="time" id="bedTime" value="23:30" required>
+            <button onclick="calculateWakeUpTime()">✨ 帮我计算最佳起床时间</button>
+            <div class="results" id="wakeUpResultsContainer">
+                <h3>建议起床时刻：</h3>
+                <ul id="wakeUpResults"></ul>
+            </div>
+        </div>
+
+        <div class="share-section">
+            <h2>分享给朋友</h2>
+            <p>觉得有用？把这个睡眠规划小助手分享给更多人吧！</p>
+            <button class="share-button" onclick="showShareOptions()">分享</button>
+            <div id="shareOptions" class="share-options">
+                <p>复制链接分享：</p>
+                <input type="text" id="shareLink" value="" readonly>
+                <button onclick="copyShareLink()">复制链接</button>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>常见问题 (FAQ)</h2>
+            <details>
+                <summary>为什么睡眠周期是90分钟？</summary>
+                <p>人体睡眠通常分为多个90分钟左右的周期，每个周期包括浅睡眠、深睡眠和快速眼动睡眠（REM）。在REM或浅睡眠阶段醒来，会让人感觉更清醒。</p>
+            </details>
+            <details>
+                <summary>怎样选择最佳入睡时间？</summary>
+                <p>根据您的期望起床时间，往回推算完整的睡眠周期。通常建议至少保证5-6个周期（7.5-9小时）的睡眠。</p>
+            </details>
         </div>
     </div>
 
