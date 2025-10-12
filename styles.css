@@ -5,14 +5,16 @@
     --container-bg: #ffffff;
     --text-color: #1f2937;
     --heading-color: #111827;
-    --primary-color: #4CAF50; /* 绿色 */
+    --primary-color: #4CAF50; /* Green */
     --primary-hover: #45a049;
-    --accent-color: #3b82f6; /* 蓝色 */
+    --accent-color: #3b82f6; /* Blue (For calculation) */
+    --pro-color: #FFB300; /* Gold/Amber (For Pro features) */
+    --pro-hover: #e09b00;
     --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     --border-color: #e5e7eb;
 }
 
-/* 深色模式适配 */
+/* Dark Mode Adaptation */
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-color: #1f2937;
@@ -41,7 +43,6 @@ body {
     padding: 35px;
     border-radius: 12px;
     box-shadow: var(--shadow);
-    /* 响应式调整 */
     box-sizing: border-box; 
 }
 
@@ -65,9 +66,45 @@ h2 {
     margin-top: 30px;
 }
 
-/* 操作步骤说明样式 */
+/* Subscription Module Banner */
+.pro-upgrade-banner {
+    text-align: center;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #fceb9c 0%, #ffc107 100%); /* Gold/Yellow gradient */
+    color: #111827;
+    box-shadow: 0 8px 15px rgba(255, 193, 7, 0.4);
+}
+.pro-upgrade-banner h2 {
+    border-bottom: none;
+    margin-top: 0;
+    color: #111827;
+    font-size: 1.5rem;
+}
+.pro-upgrade-banner p {
+    margin: 5px 0 15px 0;
+    font-weight: 500;
+}
+.pro-cta-button {
+    background-color: #f44336 !important; /* Standout Red CTA */
+    color: white !important;
+    font-size: 1.1rem;
+    padding: 12px 25px;
+    width: auto !important;
+    display: inline-block !important;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s;
+}
+.pro-cta-button:hover {
+    background-color: #d32f2f !important;
+}
+
+
+/* Instructions Style */
 .instructions {
-    background-color: rgba(60, 179, 113, 0.1); /* 浅绿色背景 */
+    background-color: rgba(60, 179, 113, 0.1); 
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 30px;
@@ -82,7 +119,7 @@ h2 {
     font-size: 0.95rem;
 }
 
-/* 输入框和按钮样式 */
+/* Inputs and Buttons */
 input[type="time"] {
     display: block;
     width: 100%;
@@ -112,16 +149,16 @@ button:hover {
     transform: translateY(-1px);
 }
 
-/* 主按钮样式 (计算按钮) */
+/* Main Calc Button Style */
 .section button {
-    background-color: var(--primary-color);
+    background-color: var(--accent-color);
     color: white;
 }
 .section button:hover {
-    background-color: var(--primary-hover);
+    background-color: #3371e2;
 }
 
-/* 结果展示样式 */
+/* Results Display */
 .results {
     margin-top: 20px;
     padding: 15px 0;
@@ -144,14 +181,106 @@ li {
     color: var(--text-color);
     margin: 10px 0;
     padding: 8px 15px;
-    background-color: rgba(147, 197, 253, 0.1); /* 浅蓝色背景 */
+    background-color: rgba(147, 197, 253, 0.1); 
     border-radius: 4px;
     border-left: 4px solid var(--accent-color);
     display: flex;
     justify-content: space-between;
 }
+.duration-info {
+    font-size: 0.9rem;
+    color: #6b7280;
+    align-self: center;
+}
+@media (prefers-color-scheme: dark) {
+    li {
+        background-color: rgba(59, 130, 246, 0.2); 
+    }
+}
 
-/* 分享模块样式 */
+
+/* --- Pro Tips Section (Locked Content) --- */
+
+.pro-tips-section {
+    position: relative;
+    margin-top: 40px;
+    padding: 20px;
+    border: 2px solid var(--pro-color);
+    border-radius: 12px;
+    transition: all 0.5s ease;
+}
+
+.pro-tips-section.locked .pro-content {
+    /* 对内容进行模糊和变灰处理 */
+    filter: blur(4px) grayscale(100%);
+    opacity: 0.6;
+    pointer-events: none; /* 无法点击内部链接 */
+    transition: all 0.5s ease;
+}
+
+.pro-tips-section.locked::after {
+    /* 覆盖层，显示锁定信息和解锁按钮 */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(var(--container-bg), 0.7); /* 半透明背景 */
+    backdrop-filter: blur(5px);
+    border-radius: 10px;
+    z-index: 10;
+}
+
+.lock-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--heading-color);
+    padding: 20px;
+    max-width: 80%;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+.pro-tips-section h2 i {
+    color: var(--pro-color);
+    margin-right: 10px;
+}
+.pro-tips-section ul {
+    margin-top: 15px;
+    padding-left: 20px;
+    list-style-type: disc;
+}
+.pro-tips-section ul li {
+    background: none;
+    border-left: none;
+    padding: 5px 0;
+    font-size: 1rem;
+    display: list-item;
+}
+.pro-tips-section .unlock-button {
+    /* 放置在锁定信息下方 */
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+@media (max-width: 500px) {
+    .lock-message {
+        font-size: 1rem;
+    }
+}
+
+
+/* --- Share Module Style --- */
+
 .share-section {
     margin-top: 40px;
     padding-top: 20px;
@@ -175,7 +304,7 @@ li {
     background-color: var(--bg-color);
     border: 1px solid var(--border-color);
     border-radius: 6px;
-    display: none; /* 默认隐藏 */
+    display: none; 
 }
 .share-options input[type="text"] {
     width: 100%;
@@ -187,7 +316,7 @@ li {
     font-size: 0.9rem;
 }
 .share-options button {
-    background-color: #f97316; /* 橙色复制按钮 */
+    background-color: #f97316; 
     color: white;
     max-width: 100px;
     margin: 0;
@@ -198,7 +327,7 @@ li {
     background-color: #ea580c;
 }
 
-/* FAQ 样式 */
+/* FAQ Style */
 .faq-section {
     margin-top: 40px;
 }
@@ -223,7 +352,7 @@ details p {
     line-height: 1.5;
 }
 
-/* 手机端适配 (响应式) */
+/* Mobile Adaptation */
 @media (max-width: 500px) {
     body {
         padding: 10px;
@@ -235,5 +364,14 @@ details p {
     }
     li {
         font-size: 1.1rem;
+        flex-direction: column; /* Stacking results on small screens */
+    }
+    .duration-info {
+        align-self: flex-start;
+        margin-top: 5px;
+    }
+    .pro-cta-button {
+        font-size: 1rem;
+        padding: 10px 20px;
     }
 }
