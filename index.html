@@ -1,65 +1,84 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>睡眠周期计算器 - SleepCalc 睡眠时间规划助手</title>
-    <meta name="description" content="SleepCalc 是一款免费的在线睡眠周期计算器，帮助您根据90分钟的睡眠周期规划最佳入睡时间和起床时间，告别疲惫，迎接清晨活力。">
+    <title>Sleep Cycle Calculator - SleepCalc Pro Planner</title>
+    <meta name="description" content="SleepCalc is a free online sleep cycle calculator that uses the 90-minute human sleep cycle to suggest the best bedtimes and wake-up times for a truly refreshing start to your day.">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
     <div class="container">
-        <h1>睡眠周期计算器</h1>
-        <p class="description">根据人体90分钟的睡眠周期，科学规划您的入睡和起床时间，让您醒来精神焕发。</p>
+        <h1>Sleep Cycle Calculator</h1>
+        <p class="description">Plan your sleep scientifically based on the 90-minute cycle for optimal rest and peak morning energy.</p>
 
+        <div class="pro-upgrade-banner">
+            <h2>Unlock Your Best Sleep</h2>
+            <p>Get personalized sleep tips and unlimited sleep data. Upgrade to **SleepCalc Pro** today.</p>
+            <button class="pro-cta-button" onclick="handleProUpgrade()">Upgrade to Pro - $4.99/mo</button>
+        </div>
         <div class="instructions">
-            <h3>如何使用：</h3>
-            <p>😴 一个睡眠周期大约90分钟。本工具将根据此周期，为您计算最佳的入睡或起床时间。</p>
-            <p>✅ 选择您期望醒来的时间，或您计划入睡的时间，本工具会帮您计算建议时刻。</p>
+            <h3>How It Works:</h3>
+            <p>😴 A sleep cycle is about 90 minutes. We calculate suggested times based on completing full cycles.</p>
+            <p>✅ Select your desired wake-up time OR your planned bedtime, and we'll calculate the recommended moments.</p>
         </div>
         
         <div class="section">
-            <h2>🌙 最佳入睡时间</h2>
-            <p>请选择您希望**醒来**的时间：</p>
+            <h2>🌙 Optimal Bedtime Planner</h2>
+            <p>Select the time you wish to **WAKE UP**:</p>
             <input type="time" id="wakeUpTime" value="07:00" required>
-            <button onclick="calculateBedTime()">✨ 帮我计算最佳入睡时间</button>
+            <button onclick="calculateBedTime()">✨ Calculate Best Bedtimes</button>
             <div class="results" id="bedTimeResultsContainer">
-                <h3>建议入睡时刻：</h3>
+                <h3>Suggested Bedtimes:</h3>
                 <ul id="bedTimeResults"></ul>
             </div>
         </div>
 
         <div class="section">
-            <h2>☀️ 最佳起床时间</h2>
-            <p>请选择您计划**入睡**的时间：</p>
+            <h2>☀️ Optimal Wake-Up Planner</h2>
+            <p>Select the time you plan to **GO TO SLEEP**:</p>
             <input type="time" id="bedTime" value="23:30" required>
-            <button onclick="calculateWakeUpTime()">✨ 帮我计算最佳起床时间</button>
+            <button onclick="calculateWakeUpTime()">✨ Calculate Best Wake-Up Times</button>
             <div class="results" id="wakeUpResultsContainer">
-                <h3>建议起床时刻：</h3>
+                <h3>Suggested Wake-Up Times:</h3>
                 <ul id="wakeUpResults"></ul>
             </div>
         </div>
-
+        
+        <div class="pro-tips-section locked" id="proTipsSection">
+            <h2><i class="fas fa-lock"></i> Pro Sleep Tips</h2>
+            <p class="lock-message">Unlock exclusive advice on improving sleep quality, personalized bedtime routines, and advanced sleep-cycle tracking with **SleepCalc Pro**.</p>
+            <div class="pro-content">
+                <h3>Exclusive Tips to Maximize Deep Sleep:</h3>
+                <ul>
+                    <li>💡 **Tip 1 (Temperature):** Maintain a room temperature between 60-67°F (15-19°C) for optimal deep sleep.</li>
+                    <li>💡 **Tip 2 (Blue Light):** Stop using all screens 60 minutes before your calculated bedtime.</li>
+                    <li>💡 **Tip 3 (Caffeine Window):** Avoid caffeine for at least 8 hours before bed to ensure a smooth transition to sleep.</li>
+                </ul>
+            </div>
+            <button class="pro-cta-button unlock-button" onclick="handleProUpgrade()">Upgrade to Unlock</button>
+        </div>
         <div class="share-section">
-            <h2>分享给朋友</h2>
-            <p>觉得有用？把这个睡眠规划小助手分享给更多人吧！</p>
-            <button class="share-button" onclick="showShareOptions()">分享</button>
+            <h2>Share SleepCalc</h2>
+            <p>Find this tool helpful? Share this sleep planner with friends and family!</p>
+            <button class="share-button" onclick="showShareOptions()">Share Link</button>
             <div id="shareOptions" class="share-options">
-                <p>复制链接分享：</p>
+                <p>Copy Link:</p>
                 <input type="text" id="shareLink" value="" readonly>
-                <button onclick="copyShareLink()">复制链接</button>
+                <button onclick="copyShareLink()">Copy</button>
             </div>
         </div>
 
         <div class="faq-section">
-            <h2>常见问题 (FAQ)</h2>
+            <h2>Frequently Asked Questions (FAQ)</h2>
             <details>
-                <summary>为什么睡眠周期是90分钟？</summary>
-                <p>人体睡眠通常分为多个90分钟左右的周期，每个周期包括浅睡眠、深睡眠和快速眼动睡眠（REM）。在REM或浅睡眠阶段醒来，会让人感觉更清醒。</p>
+                <summary>Why is the cycle 90 minutes?</summary>
+                <p>Human sleep generally occurs in cycles of about 90 minutes, including light, deep, and REM sleep. Waking up during a light sleep phase (at the end of a cycle) leaves you feeling more refreshed.</p>
             </details>
             <details>
-                <summary>怎样选择最佳入睡时间？</summary>
-                <p>根据您的期望起床时间，往回推算完整的睡眠周期。通常建议至少保证5-6个周期（7.5-9小时）的睡眠。</p>
+                <summary>How many cycles should I aim for?</summary>
+                <p>For most adults, aiming for 5 or 6 full cycles (7.5 to 9 hours) is recommended for optimal cognitive and physical recovery.</p>
             </details>
         </div>
     </div>
