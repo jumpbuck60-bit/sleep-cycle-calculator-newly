@@ -1,54 +1,137 @@
 /* styles.css */
+:root {
+    /* 默认/浅色模式变量 */
+    --bg-color: #f8f8f8;
+    --container-bg: #ffffff;
+    --text-color: #1f2937;
+    --heading-color: #111827;
+    --primary-color: #4CAF50; /* 绿色 */
+    --primary-hover: #45a049;
+    --accent-color: #3b82f6; /* 蓝色 */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --border-color: #e5e7eb;
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1f2937;
+        --container-bg: #374151;
+        --text-color: #f3f4f6;
+        --heading-color: #ffffff;
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        --border-color: #4b5563;
+    }
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     margin: 0;
-    padding: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
-    width: 90%;
-    max-width: 600px;
-    margin: 40px auto;
-    background-color: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    background-color: var(--container-bg);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    /* 响应式调整 */
+    box-sizing: border-box; 
 }
 
 h1 {
     text-align: center;
-    color: #333;
+    color: var(--heading-color);
+    margin-bottom: 5px;
+}
+
+.description {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 30px;
+    font-size: 1rem;
 }
 
 h2 {
-    color: #444;
+    color: var(--heading-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 30px;
 }
 
-p {
-    font-size: 16px;
-    color: #555;
+/* 操作步骤说明样式 */
+.instructions {
+    background-color: rgba(60, 179, 113, 0.1); /* 浅绿色背景 */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--primary-color);
+}
+.instructions h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+.instructions p {
+    margin: 5px 0;
+    font-size: 0.95rem;
 }
 
-input[type="time"], button {
+/* 输入框和按钮样式 */
+input[type="time"] {
+    display: block;
     width: 100%;
     padding: 12px;
     margin-top: 10px;
-    margin-bottom: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    font-size: 1rem;
 }
 
 button {
-    background-color: #4CAF50;
-    color: white;
+    width: 100%;
+    padding: 12px;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    transition: background-color 0.2s, transform 0.1s;
 }
 
 button:hover {
-    background-color: #45a049;
+    transform: translateY(-1px);
+}
+
+/* 主按钮样式 (计算按钮) */
+.section button {
+    background-color: var(--primary-color);
+    color: white;
+}
+.section button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* 结果展示样式 */
+.results {
+    margin-top: 20px;
+    padding: 15px 0;
+    border-top: 1px dashed var(--border-color);
+}
+
+.results h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--accent-color);
 }
 
 ul {
@@ -57,7 +140,100 @@ ul {
 }
 
 li {
-    font-size: 18px;
-    color: #333;
-    margin: 8px 0;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin: 10px 0;
+    padding: 8px 15px;
+    background-color: rgba(147, 197, 253, 0.1); /* 浅蓝色背景 */
+    border-radius: 4px;
+    border-left: 4px solid var(--accent-color);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 分享模块样式 */
+.share-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.share-button {
+    background-color: var(--accent-color);
+    color: white;
+    max-width: 200px;
+    margin: 10px auto;
+    display: block;
+}
+.share-button:hover {
+    background-color: #3371e2;
+}
+
+.share-options {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: none; /* 默认隐藏 */
+}
+.share-options input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px dashed var(--accent-color);
+    background-color: var(--container-bg);
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+.share-options button {
+    background-color: #f97316; /* 橙色复制按钮 */
+    color: white;
+    max-width: 100px;
+    margin: 0;
+    padding: 8px 15px;
+    display: inline-block;
+}
+.share-options button:hover {
+    background-color: #ea580c;
+}
+
+/* FAQ 样式 */
+.faq-section {
+    margin-top: 40px;
+}
+details {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+}
+summary {
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+    outline: none;
+}
+details p {
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-color);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* 手机端适配 (响应式) */
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 20px;
+        margin: 0;
+        border-radius: 0; 
+    }
+    li {
+        font-size: 1.1rem;
+    }
 }
